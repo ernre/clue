@@ -320,6 +320,8 @@ dialog .liste button:not(.on_):hover{background:var(--uzeri)}
 .fark{font:12px/1.55 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:46vh;overflow-y:auto;background:var(--yuzey);border-radius:10px;padding:12px;margin-bottom:14px}
 .fark ins{display:block;text-decoration:none;background:color-mix(in srgb,#2e9e5b 22%,transparent)}
 .fark del{display:block;background:color-mix(in srgb,#d0433a 20%,transparent)}
+dialog.kisayol{width:min(400px,92vw);overflow-y:auto}.kisayol dl{margin:12px 0 18px}.kisayol dl div{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:.5px solid var(--cizgi)}.kisayol dl div:last-child{border:0}.kisayol dd{display:flex;gap:4px;margin:0}
+kbd{min-width:24px;padding:2px 7px;border-radius:6px;background:var(--dolgu);box-shadow:0 0 0 .5px var(--cizgi);font:inherit;font-size:12px;text-align:center}
 dialog.gec{width:min(880px,94vw)}
 .gecizgara{display:grid;grid-template-columns:220px 1fr;gap:16px}
 .gecizgara .liste{padding:0}.gecizgara .liste button{display:block}.gecizgara small{display:block;color:var(--silik);font-size:11.5px}

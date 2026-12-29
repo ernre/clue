@@ -137,7 +137,7 @@ final class Uygulama: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigatio
         sayfa(g, cevir("macSearch"), "ara", "k"); g.addItem(.separator()); sayfa(g, cevir("overview"), "genel", "1"); sayfa(g, cevir("map"), "harita", "2"); g.addItem(.separator()); sayfa(g, cevir("back"), "geri", "["); sayfa(g, cevir("forward"), "ileri", "]")
         ekle(cevir("macView"), [(cevir("macReload"), #selector(WKWebView.reload(_:)), "r"), (cevir("macFullScreen"), #selector(NSWindow.toggleFullScreen(_:)), "f")]); let v = ana.items[4].submenu!
         v.items[1].keyEquivalentModifierMask = [.command, .control]; v.addItem(.separator())
-        sayfa(v, cevir("macSidebar"), "yan", "s", [.command, .control]); sayfa(v, cevir("macAskClaude"), "sohbet", "c", [.command, .option]); sayfa(v, cevir("macTerminal"), "terminal", "`", [.control])
+        sayfa(v, cevir("macSidebar"), "yan", "s", [.command, .control]); sayfa(v, cevir("macAskClaude"), "sohbet", "c", [.command, .option]); sayfa(v, cevir("macTerminal"), "terminal", "`", [.control]); sayfa(v, cevir("shortcuts"), "kisayol", "")
         // seçim sayfada saklanır, sayfa yenilenince menüler de değişir
         let dm = NSMenu(title: cevir("language")), du = NSMenuItem(title: cevir("language"), action: nil, keyEquivalent: ""); du.submenu = dm; v.addItem(.separator()); v.addItem(du)
         sayfa(dm, cevir("systemLanguage"), "dil:", ""); dm.addItem(.separator())

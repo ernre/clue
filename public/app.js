@@ -1,4 +1,4 @@
-import { cevir, LOKAL, DILLER, SECILI, DIL, dilSec, dilAdi } from './dil.js';
+import { cevir, LOKAL, DILLER, SECILI, DIL, MAC, dilSec, dilAdi } from './dil.js';
 import { $, h, doldur, api, tost, dene, ikon, fark, ANAHTAR, ISTEMCI } from './ortak.js';
 import { duzenleyici } from './duzenleyici.js';
 import { haritaCiz } from './harita.js';
@@ -82,7 +82,7 @@ const KOMUT = {
   geri: () => history.back(), ileri: () => history.forward(), ara: () => ara(), yeni: () => !$('dialog[open]') && yeniDosya(),
   genel: () => git({ sayfa: 'genel' }), harita: () => git({ sayfa: 'harita', a: suankiAjan() || ajanlar()[0].id }),
   sohbet: () => { if (document.body.classList.contains('canlisayfa')) return; const kapali = $('#sohbet').classList.contains('kapali'); sohbetAc(kapali); if (kapali) panel.odak(); },
-  terminal: () => terminal?.goster(),
+  terminal: () => terminal?.goster(), kisayol: () => !$('dialog[open]') && kisayollar(),
 };
 let terminal = null;
 window.defter = (ne) => { if (ne.startsWith('dil:')) return dilDegis(ne.slice(4)); if (D && KOMUT[ne]) KOMUT[ne](); };
@@ -371,6 +371,14 @@ function pencere(sinif, ...ic) {
   d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
   document.body.append(d); d.showModal(); return d;
 }
+// Yalnız burada çalışanlar listelenir: bazıları Mac uygulamasının menüsünden gelir, terminal Windows'ta yok
+function kisayollar() {
+  const uyg = document.documentElement.classList.contains('mac'), k = MAC ? '⌘' : 'Ctrl', ctrl = MAC ? '⌃' : 'Ctrl';
+  const l = [[cevir('macSearch'), [k, 'K']], [cevir('newFile'), [k, 'N']], uyg && [cevir('overview'), [k, '1']], uyg && [cevir('map'), [k, '2']], [cevir('back'), [k, '[']], [cevir('forward'), [k, ']']],
+    uyg && [cevir('sidebar'), [ctrl, k, 'S']], uyg && [cevir('askClaude'), ['⌥', k, 'C']], !/Win/.test(navigator.platform) && [cevir('macTerminal'), [ctrl, '`']], [cevir('shortcuts'), ['?']]].filter(Boolean);
+  const w = pencere('.kisayol', h('div.ic', h('h2', cevir('shortcuts')), h('dl', l.map(([ad, tus]) => h('div', h('dt', ad), h('dd', tus.map((t) => h('kbd', t)))))), h('div.alt_', h('button.dugme', { onclick: () => w.close() }, cevir('close')))));
+  w.setAttribute('aria-label', cevir('shortcuts'));
+}
 const kucult = (s) => s.toLocaleLowerCase(LOKAL);
 function suz(q) {
   const s = kucult(q).split(/\s+/).filter(Boolean), burada = suankiAjan();
@@ -473,6 +481,7 @@ function dinle() {
 }
 document.addEventListener('keydown', (e) => {
   if (e.ctrlKey && !e.metaKey && !e.altKey && e.code === 'Backquote' && D) { e.preventDefault(); return KOMUT.terminal(); }
+  if (e.key === '?' && !e.metaKey && !e.ctrlKey && !e.altKey && D && !e.target.closest?.('input,textarea,select,[contenteditable],#terminal')) { e.preventDefault(); return KOMUT.kisayol(); }
   if (!(e.metaKey || e.ctrlKey) || e.shiftKey || e.altKey || !D) return;
   const k = e.key.toLowerCase();
   if (k === 'k') { e.preventDefault(); ara(); } else if (k === 'n') { e.preventDefault(); KOMUT.yeni(); }

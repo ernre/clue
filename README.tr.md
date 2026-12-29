@@ -39,7 +39,7 @@ cd clue
 
 Arayüz Türkçe ve İngilizce. Sistem dilini izler, Genel bakış sayfasının sağ üstünden değişir.
 
-Kısayollar: ⌘K ara, ⌘N yeni dosya, ⌘1 genel bakış, ⌘2 harita, ⌘[ geri, ⌃⌘S kenar çubuğu, ⌥⌘C Claude, ⌃` terminal (macOS ve Linux).
+Kısayollar: ⌘K ara, ⌘N yeni dosya, ⌘1 genel bakış, ⌘2 harita, ⌘[ geri, ⌃⌘S kenar çubuğu, ⌥⌘C Claude, ⌃` terminal (macOS ve Linux), ? kısayol listesi (yazı alanı dışında).
 
 ## Nasıl çalışır
 

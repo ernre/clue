@@ -468,6 +468,7 @@
   "errGeminiMoved": "Google no longer supports Gemini CLI for personal accounts. Install Antigravity CLI, run agy once to sign in, then hand off again.",
   "errGeminiSignIn": "Gemini CLI is not signed in. Run gemini once in Terminal, sign in, then hand off again.",
   "terminalShortcut": "Terminal (⌃`)",
+  "shortcuts": "Keyboard shortcuts",
   "terminalNew": "New terminal",
   "terminalHide": "Hide terminal",
   "terminalResize": "Drag to resize",

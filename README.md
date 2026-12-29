@@ -143,6 +143,7 @@ In the browser on Linux and Windows, use <kbd>Ctrl</kbd> instead of <kbd>⌘</kb
 | <kbd>⌃</kbd> <kbd>⌘</kbd> <kbd>S</kbd> | Show or hide the sidebar |
 | <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>C</kbd> | Ask Claude |
 | <kbd>⌃</kbd> <kbd>`</kbd> | Show or hide the terminal (macOS and Linux) |
+| <kbd>?</kbd> | List the shortcuts, outside a text field |
 
 ## How it works
 

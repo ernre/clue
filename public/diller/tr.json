@@ -432,6 +432,7 @@
   "errGeminiMoved": "Google kişisel hesaplarda Gemini CLI'yi kapattı. Antigravity CLI'yi kur, Terminal'de bir kez agy çalıştırıp giriş yap, sonra yeniden devret.",
   "errGeminiSignIn": "Gemini CLI'de giriş yapılmamış. Terminal'de bir kez gemini çalıştırıp giriş yap, sonra yeniden devret.",
   "terminalShortcut": "Terminal (⌃`)",
+  "shortcuts": "Klavye kısayolları",
   "terminalNew": "Yeni terminal",
   "terminalHide": "Terminali gizle",
   "terminalResize": "Boyutu değiştirmek için sürükle",

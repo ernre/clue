@@ -90,7 +90,7 @@ Your Claude chats and Code sessions in one list. Search, archive, move a session
 - Let Claude work in the agent's folder, on a new Git branch in a separate copy, or in the cloud. Voice and cloud work on macOS and Linux
 - See what Claude does to a file: a pencil writes, an eraser erases, with the number of lines
 - Give agents, folders and files their own icons
-- Light and dark theme
+- Light and dark theme. Clue follows your system, or the theme you pick on the Overview page
 - English and Turkish. Clue follows your system language, or the one you pick on the Overview page
 
 ## Usage

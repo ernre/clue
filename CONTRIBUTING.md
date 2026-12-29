@@ -52,6 +52,7 @@ DEFTER_KOK=/tmp/clue-demo DEFTER_VERI=/tmp/clue-data DEFTER_PORT=8800 node serve
 | `public/terminal.js` | terminal panel and its small VT100/xterm screen |
 | `public/diller/` | interface text, one file per language |
 | `public/dil.js`, `public/ceviri.js` | picks the language, finds the text |
+| `public/tema.js` | light or dark: the choice, or the system theme |
 | `public/stil.css` | all colors and styles, theme variables at the top |
 | `mac/` | Swift window, icon, installer |
 | `test.mjs` | tests |

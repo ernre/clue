@@ -91,7 +91,7 @@ function cubukCiz() {
   const baslik = d ? d.rel.split('/').at(-1).replace(/\.md$/, '') : yer.sayfa === 'ajan' ? alan(yer.a).ad : yer.sayfa === 'harita' ? cevir('map') : yer.sayfa === 'kullanim' ? cevir('usage') : cevir('overview');
   const alt = d ? [alan(d.alan).ad, ...d.rel.split('/').slice(0, -1)].join(' / ') : yer.sayfa === 'ajan' ? cevir('whatItSees') : `${cevir('agentCount', { n: ajanlar().length })}, ${cevir('fileCount', { n: D.dosyalar.length })}`;
   document.title = baslik;
-  window.webkit?.messageHandlers?.defter?.postMessage({ baslik, alt, dil: DIL, sohbet: !canli });
+  window.webkit?.messageHandlers?.defter?.postMessage({ baslik, alt, dil: DIL, tema: window.tema.secili, sohbet: !canli });
   const b = (ne, ik, t, ek) => h('button' + (ne === 'yeni' ? '.itici' : ''), { title: t, 'aria-label': t, onclick: KOMUT[ne], ...ek }, ikon(ik));
   doldur($('#cubuk'), b('yan', 'yan', cevir('sidebar')), b('geri', 'geri', cevir('back')), b('ileri', 'ok', cevir('forward')), h('b', baslik), b('yeni', 'yeni', cevir('newFileShortcut')), b('ara', 'ara', cevir('searchShortcut')), b('terminal', 'terminal', cevir('terminalShortcut')), b('sohbet', 'sohbet', cevir('askClaude'), { disabled: canli }));
 }
@@ -144,6 +144,7 @@ const turSec = (t) => { yanTur = t; yerel('yanTur', t); yanCiz(); $('#yan').scro
 // ---------- genel bakış ----------
 const dilDegis = dene(async (k) => { await acik?.sira; dilSec(k); location.reload(); });
 const dilSecici = () => h('select.dilsec', { 'aria-label': cevir('language'), onchange: (e) => dilDegis(e.target.value) }, ['', ...DILLER].map((k) => h('option', { value: k, selected: k === SECILI }, k ? dilAdi(k) : cevir('systemLanguage'))));
+const temaSecici = () => h('select.dilsec', { 'aria-label': cevir('theme'), onchange: (e) => { window.tema.sec(e.target.value); cubukCiz(); } }, [['', cevir('systemTheme')], ['light', cevir('lightTheme')], ['dark', cevir('darkTheme')]].map(([k, ad]) => h('option', { value: k, selected: k === window.tema.secili }, ad)));
 function kirikBul() { return D.dosyalar.flatMap((d) => (d.hafiza ? [] : [...new Set(d.baglar.filter((l) => l.kirik).map((l) => l.ref))].map((ref) => ({ d, ref })))); }
 const claudeaVer = (a, mesaj) => { sohbetAc(); panel.sec(a, 'duzenle'); panel.yaz(mesaj); };
 function kalem(d, sag, ek) { return h('button.kalem', { onclick: () => ac(d.yol) }, D.simgeler[d.yol] ? h('span.rozet.ozel', simge(d.yol)) : rozet(d.alan), h('div.ic_', h('span', d.rel.split('/').at(-1).replace(/\.md$/, '')), h('small.kisa', [alan(d.alan).ad, ...(d.hafiza ? [cevir('memory')] : []), ...d.rel.split('/').slice(0, -1)].join(' / '))), sag && h('span.sag', { title: sag }, sag), ek); }
@@ -153,7 +154,7 @@ function genelSayfasi() {
   const sorun = (baslik, acikla, satirlar, dugme) => satirlar.length > 0 && h('section.sorun', h('h2', baslik, h('span.adet', satirlar.length), dugme), h('p', acikla), h('div.grupk', satirlar.slice(0, 8)), satirlar.length > 8 && h('details', h('summary', cevir('moreItems', { n: satirlar.length - 8 })), h('div.grupk', satirlar.slice(8))));
   const son = [...D.dosyalar].filter((d) => !d.hafiza).sort((a, b) => b.mtime - a.mtime).slice(0, 6);
   doldur($('#ana'), h('div.sayfa.genis',
-    h('div.genelbas', h('h1.bas', cevir('overviewTitle')), dilSecici()),
+    h('div.genelbas', h('h1.bas', cevir('overviewTitle')), h('div.genelsec', temaSecici(), dilSecici())),
     h('p.alt', cevir('overviewIntroStart'), h('span.bastan-ad', cevir('overviewIntroMark')), cevir('overviewIntroEnd')),
     h('div.ajanlar', ajanlar().map((a) => {
       const s = D.ajanlar[a.id], l = D.dosyalar.filter((d) => d.alan === a.id && !d.hafiza);

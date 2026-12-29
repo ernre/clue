@@ -23,6 +23,7 @@ func sistemDili() -> String {
 let ingilizce = metinOku("en")
 var dil = UserDefaults.standard.string(forKey: "dil") ?? sistemDili()     // sayfa hangi dildeyse son bildirdiği
 var metinler = metinOku(dil)
+var tema = UserDefaults.standard.string(forKey: "tema") ?? ""     // sayfanın son bildirdiği: light, dark, boşsa sistem
 func cevir(_ k: String) -> String { metinler[k] as? String ?? ingilizce[k] as? String ?? k }
 
 func nodeBul() -> String? {
@@ -37,7 +38,7 @@ final class Uygulama: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigatio
     var ogeler: [String: NSToolbarItem] = [:], hal: [String: Any] = [:]
 
     func applicationDidFinishLaunching(_ n: Notification) {
-        menu()
+        menu(); temaUygula()
         let ayar = WKWebViewConfiguration(); ayar.userContentController.add(self, name: "defter")
         web = WKWebView(frame: .zero, configuration: ayar)
         web.uiDelegate = self; web.navigationDelegate = self
@@ -71,6 +72,12 @@ final class Uygulama: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigatio
         dil = k; metinler = metinOku(k); UserDefaults.standard.set(k, forKey: "dil"); menu()
         for d in dugmeler { if let o = ogeler[d.id] { adla(o, d.simge, cevir(d.metin)) } }
     }
+    // pencerenin camı ve menüler sayfadaki seçimi izler, seçim yoksa sistemi
+    func temaUygula() { NSApp.appearance = ["light": NSAppearance.Name.aqua, "dark": .darkAqua][tema].flatMap { NSAppearance(named: $0) } }
+    func temaDegisti(_ k: String) {
+        guard k != tema else { return }
+        tema = k; UserDefaults.standard.set(k, forKey: "tema"); temaUygula()
+    }
     @objc func dugme(_ o: NSToolbarItem) { cagir(o.itemIdentifier.rawValue) }
     @objc func menuden(_ o: NSMenuItem) { cagir(o.representedObject as! String) }
     func cagir(_ ne: String) { web.evaluateJavaScript("window.defter && window.defter('\(ne)')") }
@@ -78,6 +85,7 @@ final class Uygulama: NSObject, NSApplicationDelegate, WKUIDelegate, WKNavigatio
     func userContentController(_ c: WKUserContentController, didReceive m: WKScriptMessage) {
         guard m.frameInfo.isMainFrame, m.frameInfo.securityOrigin.host == "localhost", let h = m.body as? [String: Any] else { return }
         if let k = h["dil"] as? String { dilDegisti(k) }
+        if let k = h["tema"] as? String { temaDegisti(k) }
         hal = h; pencere.title = h["baslik"] as? String ?? "Clue"; pencere.subtitle = h["alt"] as? String ?? ""
         for (k, o) in ogeler { o.isEnabled = h[k] as? Bool ?? true }
         olc()

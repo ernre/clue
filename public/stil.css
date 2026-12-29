@@ -1,6 +1,6 @@
 /* Clue. Pencerenin zemini cam (Mac'te gerçek, tarayıcıda benzetme), içerik üstünde kart durur. */
 :root{
-  color-scheme:light dark; --tb:52px;
+  color-scheme:light; --tb:52px;
   --kart:rgba(255,255,255,.9); --kagit:#fff; --yuzey:rgba(0,0,0,.028); --dolgu:rgba(0,0,0,.055); --uzeri:rgba(0,0,0,.055); --secili:rgba(0,0,0,.09);
   --cizgi:rgba(0,0,0,.1); --cam:rgba(255,255,255,.72); --camkenar:rgba(255,255,255,.7);
   --murekkep:#1d1d1f; --ikinci:#55555b; --silik:#707077;
@@ -10,7 +10,9 @@
   --golge:0 0 0 .5px rgba(0,0,0,.14),0 12px 40px rgba(0,0,0,.2);
   --yay:cubic-bezier(.3,1.3,.5,1);
 }
-@media (prefers-color-scheme:dark){:root{
+/* Koyu tema: data-tema değerini tema.js yazar. :where önceliği değiştirmez. */
+:root:where([data-tema=dark]){
+  color-scheme:dark;
   --kart:rgba(26,26,30,.84); --kagit:#2a2a2f; --yuzey:rgba(255,255,255,.035); --dolgu:rgba(255,255,255,.08); --uzeri:rgba(255,255,255,.07); --secili:rgba(255,255,255,.13);
   --cizgi:rgba(255,255,255,.1); --cam:rgba(44,44,50,.74); --camkenar:rgba(255,255,255,.12);
   --murekkep:#f2f2f5; --ikinci:#b6b6be; --silik:#9696a0;
@@ -18,12 +20,12 @@
   --vurgu:#8c6a00; --vurgu-ince:#453709; --ip:#dba920; --kazan:#8d8d99; --isik:#ffd54a; --bag:#7db8ff; --yesil:#46c97f; --kirmizi:#ff8a80;
   --golge-k:0 0 0 .5px rgba(255,255,255,.09),0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.22);
   --golge:0 0 0 .5px rgba(255,255,255,.16),0 16px 48px rgba(0,0,0,.55);
-}}
+}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
 html:not(.mac){background:linear-gradient(150deg,#e9ecf5,#f3ece8 55%,#e6eaf0)}
-@media (prefers-color-scheme:dark){html:not(.mac){background:linear-gradient(150deg,#23263a,#2a2328 55%,#191b22)}}
+html:not(.mac):where([data-tema=dark]){background:linear-gradient(150deg,#23263a,#2a2328 55%,#191b22)}
 body{display:grid;grid-template-columns:252px minmax(0,1fr) auto;grid-template-rows:var(--tb) minmax(0,1fr) auto;font:13px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:var(--murekkep);overflow:hidden;-webkit-font-smoothing:antialiased;cursor:default}
 button,input,textarea,select{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:default;text-align:left}
@@ -123,7 +125,7 @@ dialog.simsec{width:440px}
 .dugme.ana{background:linear-gradient(var(--ana-ust),var(--ana));color:#fff;box-shadow:inset 0 .5px 0 rgba(255,255,255,.3),0 1px 2px rgba(0,0,0,.18)}
 .dugme.ana .ik{color:inherit}.dugme.ana:hover{filter:brightness(1.07)}
 .dugme[aria-pressed=true]{background:var(--ana-ince);color:var(--ana)}
-@media (prefers-color-scheme:dark){.dugme[aria-pressed=true]{color:#f0a58c}}
+:where([data-tema=dark]) .dugme[aria-pressed=true]{color:#f0a58c}
 .dugme:disabled{opacity:.45}
 .itici{margin-left:auto}
 .kayit{color:var(--silik);font-size:12px}
@@ -438,7 +440,7 @@ dialog.devir{width:min(440px,94vw);max-height:88vh;overflow-y:auto}.deviric{padd
 /* terminal: ana alanın ve sohbetin altında, boyu tutamaçla değişir */
 #terminal{grid-column:2/-1;grid-row:3;position:relative;display:flex;flex-direction:column;min-height:0;margin:0 8px 8px 0;border-radius:14px;box-shadow:var(--golge-k);background:var(--tbg);color:var(--tfg);overflow:hidden;
   --tbg:#fbfbfc;--tfg:#1d1d1f;--t0:#1d1d1f;--t1:#c4302b;--t2:#1d8a4a;--t3:#9a6a00;--t4:#1f5fd1;--t5:#a23ab5;--t6:#16808f;--t7:#8e8e95;--t8:#6b6b72;--t9:#e0463f;--t10:#28a85c;--t11:#b88400;--t12:#3b7bf0;--t13:#c052d6;--t14:#1f9cad;--t15:#55555b}
-@media (prefers-color-scheme:dark){#terminal{--tbg:#1b1b1f;--tfg:#e8e8ec;--t0:#2c2c32;--t1:#ff6b63;--t2:#4fd18a;--t3:#f0c454;--t4:#6aa4ff;--t5:#d98bf0;--t6:#55d4e0;--t7:#c9c9d0;--t8:#77777f;--t9:#ff8a80;--t10:#7be3a6;--t11:#ffd97a;--t12:#9cc2ff;--t13:#e9adf7;--t14:#8de7ef;--t15:#ffffff}}
+:where([data-tema=dark]) #terminal{--tbg:#1b1b1f;--tfg:#e8e8ec;--t0:#2c2c32;--t1:#ff6b63;--t2:#4fd18a;--t3:#f0c454;--t4:#6aa4ff;--t5:#d98bf0;--t6:#55d4e0;--t7:#c9c9d0;--t8:#77777f;--t9:#ff8a80;--t10:#7be3a6;--t11:#ffd97a;--t12:#9cc2ff;--t13:#e9adf7;--t14:#8de7ef;--t15:#ffffff}
 #terminal.kapali{display:none}
 #terminal.odakta{box-shadow:var(--golge-k),0 0 0 1.5px color-mix(in srgb,var(--bag) 45%,transparent)}
 .ttutamac{position:absolute;left:0;right:0;top:0;height:6px;cursor:ns-resize;z-index:2}
@@ -459,7 +461,7 @@ dialog.devir{width:min(440px,94vw);max-height:88vh;overflow-y:auto}.deviric{padd
 @media (max-width:760px){body{grid-template-columns:200px minmax(0,1fr) auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .genelbas{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.dilsec{flex:none;font-size:12.5px}
+.genelsec{display:flex;gap:8px;flex:none}.dilsec{flex:none;font-size:12.5px}
 .araclar{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:36px 0 0;align-items:start}
 .araclar h2{margin-bottom:10px}.araclar .kalem:hover{background:none}.araclar summary{padding:8px 4px}
 /* Claude dosyaya ne yapıyor: kalem yazar, silgi siler, büyüteç okur */
@@ -483,7 +485,7 @@ dialog.devir{width:min(440px,94vw);max-height:88vh;overflow-y:auto}.deviric{padd
 
 /* kullanım sayfası. Üç renk her görme türünde ayrılır, Fable ve diğerleri renksizdir */
 .kul{--s-opus:#257de0;--s-sonnet:#f47230;--s-haiku:#00b894;--s-fable:#3a3a42;--s-diger:#a9a9b2}
-@media (prefers-color-scheme:dark){.kul{--s-opus:#338ced;--s-sonnet:#e76624;--s-haiku:#00a888;--s-fable:#e4e4ea;--s-diger:#7c7c86}}
+:where([data-tema=dark]) .kul{--s-opus:#338ced;--s-sonnet:#e76624;--s-haiku:#00a888;--s-fable:#e4e4ea;--s-diger:#7c7c86}
 .r-opus{--rk:var(--s-opus)}.r-sonnet{--rk:var(--s-sonnet)}.r-haiku{--rk:var(--s-haiku)}.r-fable{--rk:var(--s-fable)}.r-diger{--rk:var(--s-diger)}
 .kullimit,.kulkartlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 22px}
 .kulkart{background:var(--kagit);border-radius:12px;box-shadow:var(--golge-k);padding:12px 14px;min-width:0}
